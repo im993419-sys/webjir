@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Promosi Premium - Dark Cyan Blue</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #05161e 0%, #0a2e4a 100%);
+      color: #eaf4ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Glow text */
+    .glow {
+      text-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid rgba(0, 188, 212, 0.2);
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #38bdf8, #00b4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbddee;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #00e5ff;
+    }
+
+    /* Tombol umum */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(95deg, #00b4ff, #0088cc);
+      color: white;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #00b4ff;
+      color: #00b4ff;
+    }
+
+    .btn-dark {
+      background: #0e2a3a;
+      border: 1px solid #1e5a6e;
+      color: #b8e2ff;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 180, 255, 0.3);
+    }
+
+    /* Hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      margin: 60px 0 80px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #00e5ff, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #bfd9f0;
+      margin-bottom: 32px;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: rgba(15, 45, 65, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(0, 180, 255, 0.3);
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 24px;
+    }
+
+    /* Paket / Pricing */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin: 60px 0 40px;
+    }
+
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .price-card {
+      background: rgba(8, 28, 44, 0.75);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 30px 24px;
+      width: 280px;
+      text-align: center;
+      border: 1px solid rgba(0, 180, 255, 0.3);
+      transition: 0.2s;
+    }
+
+    .price-card:hover {
+      border-color: #00b4ff;
+      transform: translateY(-8px);
+    }
+
+    .price-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #00e5ff;
+      margin: 20px 0;
+    }
+
+    .price small {
+      font-size: 0.9rem;
+      color: #a0c0e0;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 20px 0;
+    }
+
+    .price-card li {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(0, 188, 212, 0.2);
+    }
+
+    /* Tombol WhatsApp & Telegram khusus */
+    .buy-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-telegram {
+      background: linear-gradient(95deg, #0088cc, #005f8c);
+    }
+    .btn-wa {
+      background: linear-gradient(95deg, #25D366, #128C7E);
+    }
+
+    /* Testimonial */
+    .testimoni {
+      background: rgba(0, 180, 255, 0.05);
+      border-radius: 40px;
+      padding: 40px 24px;
+      margin: 60px 0;
+      text-align: center;
+    }
+
+    /* CTA section */
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, #0b2a3a, #0a1c2c);
+      border-radius: 48px;
+      padding: 56px 24px;
+      margin: 40px 0 60px;
+    }
+
+    .contact-admin {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      border-top: 1px solid rgba(0, 188, 212, 0.2);
+      margin-top: 40px;
+      color: #7f9bc0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+      }
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .price-card {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">✨ BrandCyan</div>
+    <div class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#paket">Paket</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak-admin">Kontak Admin</a>
+    </div>
+    <a href="#hubungi-admin" class="btn btn-outline">Hubungi Admin</a>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Solusi <span class="highlight">Digital Marketing</span> dengan Warna Kepercayaan</h1>
+      <p>Promosi bisnis Anda dengan platform modern, aman, dan didukung admin profesional. Mulai dari 250rb/bulan.</p>
+      <a href="#paket" class="btn">Lihat Paket →</a>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/550x400/0a2e4a/white?text=Ilustrasi+Promosi+Digital" alt="Promo visual">
+    </div>
+  </div>
+
+  <!-- Paket / Harga + Fitur BUY TO ADMIN -->
+  <h2 class="section-title" id="paket">🎯 Pilih Paket Promosi Anda</h2>
+  <div class="pricing-grid">
+    <!-- Paket Basic -->
+    <div class="price-card">
+      <h3>Basic</h3>
+      <div class="price">Rp 250k <small>/bulan</small></div>
+      <ul>
+        <li>Posting produk di website</li>
+        <li>Support via WhatsApp</li>
+        <li>Laporan mingguan</li>
+      </ul>
+      <div class="buy-buttons">
+        <a href="https://wa.me/628123456789?text=Halo%20saya%20mau%20beli%20paket%20Basic" target="_blank" class="btn btn-wa">Beli via WhatsApp</a>
+        <a href="https://t.me/usernameadmin?text=Halo%2C%20saya%20mau%20beli%20paket%20Basic" target="_blank" class="btn btn-telegram">Beli via Telegram</a>
+      </div>
+    </div>
+
+    <!-- Paket Pro -->
+    <div class="price-card">
+      <h3>Pro</h3>
+      <div class="price">Rp 500k <small>/bulan</small></div>
+      <ul>
+        <li>Semua fitur Basic</li>
+        <li>Iklan social media boosted</li>
+        <li>Konsultasi 2x/bulan</li>
+        <li>Prioritas support</li>
+      </ul>
+      <div class="buy-buttons">
+        <a href="https://wa.me/628123456789?text=Halo%20saya%20mau%20beli%20paket%20Pro" target="_blank" class="btn btn-wa">Beli via WhatsApp</a>
+        <a href="https://t.me/usernameadmin?text=Halo%2C%20saya%20mau%20beli%20paket%20Pro" target="_blank" class="btn btn-telegram">Beli via Telegram</a>
+      </div>
+    </div>
+
+    <!-- Paket Premium -->
+    <div class="price-card">
+      <h3>Premium</h3>
+      <div class="price">Rp 1.2jt <small>/bulan</small></div>
+      <ul>
+        <li>Semua fitur Pro</li>
+        <li>Promosi unlimited channel</li>
+        <li>Dedicated account manager</li>
+        <li>Laporan realtime</li>
+      </ul>
+      <div class="buy-buttons">
+        <a href="https://wa.me/628123456789?text=Halo%20saya%20mau%20beli%20paket%20Premium" target="_blank" class="btn btn-wa">Beli via WhatsApp</a>
+        <a href="https://t.me/usernameadmin?text=Halo%2C%20saya%20mau%20beli%20paket%20Premium" target="_blank" class="btn btn-telegram">Beli via Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonial -->
+  <div class="testimoni" id="testimoni">
+    <p>"Paket Pro sangat membantu bisnis saya. Penjualan meningkat 60% dalam 2 bulan. Admin responsif dan ramah."</p>
+    <h4>— Sari, Owner Toko Bunda</h4>
+  </div>
+
+  <!-- CTA Hubungi Admin (WhatsApp & Telegram) -->
+  <div class="cta" id="kontak-admin">
+    <h2 class="glow">Butuh bantuan atau mau diskusi?</h2>
+    <p>Hubungi admin langsung via WhatsApp atau Telegram untuk konsultasi gratis dan penawaran terbaik.</p>
+    <div class="contact-admin">
+      <a href="https://wa.me/628123456789?text=Halo%20Admin%2C%20saya%20tertarik%20promosi" target="_blank" class="btn btn-wa" style="padding: 14px 32px;">💬 WhatsApp Admin</a>
+      <a href="https://t.me/usernameadmin" target="_blank" class="btn btn-telegram" style="padding: 14px 32px;">📱 Telegram Admin</a>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.9rem;">Atau hubungi langsung: <strong>+62 812-3456-7890</strong> (WA/Telegram)</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 BrandCyan — Digital Promotion. All rights reserved. | <a href="#" style="color:#00b4ff;">Privasi</a> | <a href="#" style="color:#00b4ff;">Syarat</a></p>
+  </footer>
+</div>
+
+<!-- Smooth scroll script -->
+<script>
+  document.querySelectorAll('.nav-links a, .btn, a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href !== '#' && href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
